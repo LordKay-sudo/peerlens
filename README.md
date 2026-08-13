@@ -113,7 +113,7 @@ peerlens/
 
 ## Limitations
 
-PeerLens v0.1 analyzes **metadata only** (title, abstract, authors, dates). Absence of a warning is not endorsement. Automated signals are heuristics — always pair with expert judgment for high-stakes decisions.
+PeerLens v0.3 combines **metadata checks** with optional **PDF section extraction** and **cited RAG Q&A** — but it is still decision support, not a verdict on paper quality. Absence of a warning is not endorsement. Automated signals are heuristics; always pair with expert judgment for high-stakes decisions.
 
 ## Contributing
 
