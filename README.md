@@ -4,6 +4,15 @@
 
 PeerLens helps researchers, reviewers, and institutions assess papers with **explainable automated checks** — not a single opaque score. It fetches metadata from open sources (Crossref, arXiv), runs pluggable quality signal checkers, and returns a structured report you can inspect, extend, and fork.
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Portfolio](https://img.shields.io/badge/portfolio-portfolio.lordkay.com-38bdf8)](https://portfolio.lordkay.com)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776ab?logo=python&logoColor=white)](pyproject.toml)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?logo=fastapi&logoColor=white)](src/peerlens)
+[![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js&logoColor=white)](web/package.json)
+[![RAG](https://img.shields.io/badge/RAG-cited_Q&A-412991)](src/peerlens)
+[![Crossref](https://img.shields.io/badge/Crossref-metadata-0077C8)](src/peerlens/services/ingestion)
+[![arXiv](https://img.shields.io/badge/arXiv-ingest-B31B1B)](src/peerlens/services/ingestion)
+
 > Decision support for science, not a proprietary credit rating.
 
 ## Preview
