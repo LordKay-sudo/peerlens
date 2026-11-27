@@ -8,7 +8,13 @@ from peerlens.core.exceptions import IngestionError
 SECTION_HEADINGS: list[tuple[str, re.Pattern[str]]] = [
     ("abstract", re.compile(r"^\s*(?:\d+\.?\s*)?abstract\s*$", re.I | re.M)),
     ("introduction", re.compile(r"^\s*(?:\d+\.?\s*)?introduction\s*$", re.I | re.M)),
-    ("methods", re.compile(r"^\s*(?:\d+\.?\s*)?(?:methods?|materials and methods)\s*$", re.I | re.M)),
+    (
+        "methods",
+        re.compile(
+            r"^\s*(?:\d+\.?\s*)?(?:methods?|materials and methods)\s*$",
+            re.I | re.M,
+        ),
+    ),
     ("results", re.compile(r"^\s*(?:\d+\.?\s*)?results?\s*$", re.I | re.M)),
     ("discussion", re.compile(r"^\s*(?:\d+\.?\s*)?discussion\s*$", re.I | re.M)),
     ("limitations", re.compile(r"^\s*(?:\d+\.?\s*)?limitations?\s*$", re.I | re.M)),

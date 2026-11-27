@@ -4,6 +4,7 @@
 
 PeerLens helps researchers, reviewers, and institutions assess papers with **explainable automated checks** — not a single opaque score. It fetches metadata from open sources (Crossref, arXiv), runs pluggable quality signal checkers, and returns a structured report you can inspect, extend, and fork.
 
+[![CI](https://github.com/LordKay-sudo/peerlens/actions/workflows/ci.yml/badge.svg)](https://github.com/LordKay-sudo/peerlens/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Portfolio](https://img.shields.io/badge/portfolio-portfolio.lordkay.com-38bdf8)](https://portfolio.lordkay.com)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776ab?logo=python&logoColor=white)](pyproject.toml)
@@ -113,8 +114,16 @@ peerlens/
 
 ## Roadmap
 
-- [ ] PDF ingestion and section-aware extraction
-- [ ] RAG over paper + references
+Shipped in v0.3:
+
+- [x] PDF ingestion and section-aware extraction
+- [x] Cited RAG Q&A over the analyzed paper
+- [x] arXiv abs, pdf, and html links as identifiers
+- [x] Crossref retraction, retraction-notice, and expression-of-concern signals
+
+Still open:
+
+- [ ] RAG over the paper's reference list
 - [ ] LLM-assisted claim / method extraction (opt-in, traced)
 - [ ] Human review rubric API (blinded expert scores)
 - [ ] Evaluation harness on known retractions / replication failures

@@ -58,6 +58,9 @@ dev-mode-dirs = ["src"]
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
+markers = [
+    "integration: live calls to Crossref or arXiv",
+]
 
 [tool.ruff]
 line-length = 100

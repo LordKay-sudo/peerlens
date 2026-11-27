@@ -11,10 +11,15 @@ class ParsedIdentifier:
     value: str
 
 
+_ARXIV_ID = r"\d{4}\.\d{4,5}(?:v\d+)?"
 _ARXIV_PATTERNS = [
-    re.compile(r"^arxiv:(?P<id>\d{4}\.\d{4,5}(?:v\d+)?)$", re.I),
-    re.compile(r"^(?P<id>\d{4}\.\d{4,5}(?:v\d+)?)$"),
-    re.compile(r"arxiv\.org/abs/(?P<id>\d{4}\.\d{4,5}(?:v\d+)?)", re.I),
+    re.compile(rf"^arxiv:(?P<id>{_ARXIV_ID})$", re.I),
+    re.compile(rf"^(?P<id>{_ARXIV_ID})$"),
+    # abs, pdf, and html links — pdf URLs often end in .pdf, which is not part of the id
+    re.compile(
+        rf"arxiv\.org/(?:abs|pdf|html)/(?P<id>{_ARXIV_ID})(?:\.pdf)?",
+        re.I,
+    ),
 ]
 
 _DOI_PATTERNS = [

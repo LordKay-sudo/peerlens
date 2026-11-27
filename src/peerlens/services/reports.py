@@ -19,10 +19,16 @@ def _build_summary(signals: list) -> str:
     warnings = sum(1 for s in signals if s.severity == SignalSeverity.WARNING)
 
     if concerns:
-        return f"Report includes {concerns} concern(s) and {warnings} warning(s) across {len(signals)} signal(s)."
+        return (
+            f"Report includes {concerns} concern(s) and {warnings} warning(s) "
+            f"across {len(signals)} signal(s)."
+        )
     if warnings:
         return f"Report includes {warnings} warning(s) across {len(signals)} signal(s)."
-    return f"Report includes {len(signals)} informational signal(s); no warnings or concerns from automated checks."
+    return (
+        f"Report includes {len(signals)} informational signal(s); "
+        "no warnings or concerns from automated checks."
+    )
 
 
 async def _attach_pdf(context: AnalysisContext, pdf_bytes: bytes) -> None:

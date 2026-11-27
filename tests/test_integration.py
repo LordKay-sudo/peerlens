@@ -1,9 +1,9 @@
 import pytest
 
-from peerlens.core.exceptions import IngestionError
 from peerlens.services.reports import analyze_paper
 
 
+@pytest.mark.integration
 @pytest.mark.asyncio
 async def test_arxiv_live_title_is_not_query_string():
     report = await analyze_paper("2301.07041")
@@ -13,6 +13,7 @@ async def test_arxiv_live_title_is_not_query_string():
     assert len(report.paper.title) > 10
 
 
+@pytest.mark.integration
 @pytest.mark.asyncio
 async def test_arxiv_live_fetches_pdf_sections_when_available():
     report = await analyze_paper("2301.07041")

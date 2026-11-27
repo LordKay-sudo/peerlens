@@ -1,6 +1,6 @@
+import re
 from datetime import datetime
 from html import unescape
-import re
 
 import httpx
 

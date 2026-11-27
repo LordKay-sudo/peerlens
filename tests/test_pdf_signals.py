@@ -2,7 +2,12 @@ from peerlens.models.context import AnalysisContext
 from peerlens.models.schemas import PaperMetadata, PaperSource, SignalSeverity
 from peerlens.services.ingestion.pdf import extract_sections
 from peerlens.services.signals.artifacts import ArtifactAvailabilityChecker
-from peerlens.services.signals.retraction import RetractionChecker, _is_retracted
+from peerlens.services.signals.retraction import (
+    RetractionChecker,
+    _expression_of_concern,
+    _is_retracted,
+    _is_retraction_notice,
+)
 
 SAMPLE_SECTION_TEXT = """
 Abstract
@@ -68,3 +73,41 @@ def test_is_retracted_detects_relation():
     )
     assert retracted is True
     assert evidence is not None
+
+
+def test_retraction_notice_is_not_treated_as_the_retracted_paper():
+    record = {"relation": [{"type": "retracts", "id": "10.5555/original"}]}
+    retracted, _evidence = _is_retracted(record)
+    notice, evidence = _is_retraction_notice(record)
+    assert retracted is False
+    assert notice is True
+    assert evidence is not None
+
+    paper = PaperMetadata(
+        identifier="10.5555/notice",
+        source=PaperSource.CROSSREF,
+        title="Retraction notice",
+        doi="10.5555/notice",
+    )
+    signals = RetractionChecker().check(AnalysisContext(paper=paper, crossref_record=record))
+    assert any(signal.id == "retraction_notice" for signal in signals)
+    assert all(signal.id != "paper_retracted" for signal in signals)
+
+
+def test_expression_of_concern_is_a_warning():
+    record = {"update-to": [{"type": "expression_of_concern", "label": "EoC"}]}
+    flagged, evidence = _expression_of_concern(record)
+    assert flagged is True
+    assert evidence is not None
+
+    paper = PaperMetadata(
+        identifier="10.5555/eoc",
+        source=PaperSource.CROSSREF,
+        title="Example",
+        doi="10.5555/eoc",
+    )
+    signals = RetractionChecker().check(AnalysisContext(paper=paper, crossref_record=record))
+    assert any(
+        signal.id == "expression_of_concern" and signal.severity == SignalSeverity.WARNING
+        for signal in signals
+    )

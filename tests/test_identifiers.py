@@ -22,6 +22,18 @@ def test_parse_arxiv_url():
     assert parsed.value == "2301.07041v2"
 
 
+def test_parse_arxiv_pdf_url():
+    parsed = parse_identifier("https://arxiv.org/pdf/2301.07041.pdf")
+    assert parsed.kind == "arxiv"
+    assert parsed.value == "2301.07041"
+
+
+def test_parse_arxiv_html_url():
+    parsed = parse_identifier("https://arxiv.org/html/2301.07041v2")
+    assert parsed.kind == "arxiv"
+    assert parsed.value == "2301.07041v2"
+
+
 def test_invalid_identifier():
     with pytest.raises(IdentifierError):
         parse_identifier("not-a-real-id")
